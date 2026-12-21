@@ -10,113 +10,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Replace Ghost with MW2 FastDL
+      - name: Remove official skins, add gold M4 and AK
         run: |
-          rm -rf cstrike/models/eslt_ghost
-          rm -f 'cstrike/sound/weapons/vepr_clipin.wav'
-          rm -f 'cstrike/sound/weapons/vepr_boltpull.wav'
-          rm -f 'cstrike/sound/weapons/vbr_draw.wav'
-          rm -f 'cstrike/sound/weapons/vbr_clipout.wav'
-          rm -f 'cstrike/sound/weapons/vbr_clipin.wav'
-          rm -f 'cstrike/sound/weapons/vbr_bolt.wav'
-          rm -f 'cstrike/sound/weapons/usr_open.wav'
-          rm -f 'cstrike/sound/weapons/usr_in.wav'
-          rm -f 'cstrike/sound/weapons/usr_draw.wav'
-          rm -f 'cstrike/sound/weapons/usr_close.wav'
-          rm -f 'cstrike/sound/weapons/tar21_cliptap.wav'
-          rm -f 'cstrike/sound/weapons/tar21_clipout.wav'
-          rm -f 'cstrike/sound/weapons/tar21_clipin.wav'
-          rm -f 'cstrike/sound/weapons/tar21_boltrelease.wav'
-          rm -f 'cstrike/sound/weapons/tar21_boltpull.wav'
-          rm -f 'cstrike/sound/weapons/roaring_open.wav'
-          rm -f 'cstrike/sound/weapons/roaring_in.wav'
-          rm -f 'cstrike/sound/weapons/roaring_draw.wav'
-          rm -f 'cstrike/sound/weapons/roaring_close.wav'
-          rm -f 'cstrike/sound/weapons/rm22_draw.wav'
-          rm -f 'cstrike/sound/weapons/rm22_clipout.wav'
-          rm -f 'cstrike/sound/weapons/rm22_clipin.wav'
-          rm -f 'cstrike/sound/weapons/rm22_boltpull.wav'
-          rm -f 'cstrike/sound/weapons/r5_draw.wav'
-          rm -f 'cstrike/sound/weapons/r5_clipout.wav'
-          rm -f 'cstrike/sound/weapons/r5_clipin.wav'
-          rm -f 'cstrike/sound/weapons/r5_boltback.wav'
-          rm -f 'cstrike/sound/weapons/p226_sliderelease.wav'
-          rm -f 'cstrike/sound/weapons/p226_on.wav'
-          rm -f 'cstrike/sound/weapons/p226_off.wav'
-          rm -f 'cstrike/sound/weapons/p226_draw.wav'
-          rm -f 'cstrike/sound/weapons/p226_clipout.wav'
-          rm -f 'cstrike/sound/weapons/p226_clipin.wav'
-          rm -f 'cstrike/sound/weapons/mp443_sliderelease.wav'
-          rm -f 'cstrike/sound/weapons/mp443_clipout.wav'
-          rm -f 'cstrike/sound/weapons/mp443_clipin.wav'
-          rm -f 'cstrike/sound/weapons/mp443_Draw.wav'
-          rm -f 'cstrike/sound/weapons/maul_foley.wav'
-          rm -f 'cstrike/sound/weapons/maul_draw.wav'
-          rm -f 'cstrike/sound/weapons/m9a1_sliderelease.wav'
-          rm -f 'cstrike/sound/weapons/m9a1_slideback.wav'
-          rm -f 'cstrike/sound/weapons/m9a1_clipout.wav'
-          rm -f 'cstrike/sound/weapons/m9a1_clipin.wav'
-          rm -f 'cstrike/sound/weapons/m27_magout.wav'
-          rm -f 'cstrike/sound/weapons/m27_magin.wav'
-          rm -f 'cstrike/sound/weapons/m27_mag.wav'
-          rm -f 'cstrike/sound/weapons/m27_draw.wav'
-          rm -f 'cstrike/sound/weapons/l115a3_forward.wav'
-          rm -f 'cstrike/sound/weapons/l115a3_draw.wav'
-          rm -f 'cstrike/sound/weapons/l115a3_clipout.wav'
-          rm -f 'cstrike/sound/weapons/l115a3_clipin.wav'
-          rm -f 'cstrike/sound/weapons/l115a3_boltback.wav'
-          rm -f 'cstrike/sound/weapons/k7_release.wav'
-          rm -f 'cstrike/sound/weapons/k7_draw.wav'
-          rm -f 'cstrike/sound/weapons/k7_clipout.wav'
-          rm -f 'cstrike/sound/weapons/k7_clipin.wav'
-          rm -f 'cstrike/sound/weapons/hb_release.wav'
-          rm -f 'cstrike/sound/weapons/hb_clipout.wav'
-          rm -f 'cstrike/sound/weapons/hb_clipin.wav'
-          rm -f 'cstrike/sound/weapons/g28_draw.wav'
-          rm -f 'cstrike/sound/weapons/g28_clipout.wav'
-          rm -f 'cstrike/sound/weapons/g28_clipin.wav'
-          rm -f 'cstrike/sound/weapons/g28_boltrelease.wav'
-          rm -f 'cstrike/sound/weapons/fp6_insert.wav'
-          rm -f 'cstrike/sound/weapons/fp6_foward.wav'
-          rm -f 'cstrike/sound/weapons/fp6_back.wav'
-          rm -f 'cstrike/sound/weapons/fal_boltfoward.wav'
-          rm -f 'cstrike/sound/weapons/fal_boltback.wav'
-          rm -f 'cstrike/sound/weapons/dualmp443_slide.wav'
-          rm -f 'cstrike/sound/weapons/dualmp443_draw.wav'
-          rm -f 'cstrike/sound/weapons/dualmp443_clipout.wav'
-          rm -f 'cstrike/sound/weapons/dualmp443_clipin.wav'
-          rm -f 'cstrike/sound/weapons/cz805_drawa.wav'
-          rm -f 'cstrike/sound/weapons/cz805_cliptapk.wav'
-          rm -f 'cstrike/sound/weapons/cz805_clipoutk.wav'
-          rm -f 'cstrike/sound/weapons/cz805_clipini.wav'
-          rm -f 'cstrike/sound/weapons/cz805_boltr.wav'
-          rm -f 'cstrike/sound/weapons/bizon_cliptap.wav'
-          rm -f 'cstrike/sound/weapons/bizon_clipout.wav'
-          rm -f 'cstrike/sound/weapons/bizon_clipin.wav'
-          rm -f 'cstrike/sound/weapons/bizon_clipdrop.wav'
-          rm -f 'cstrike/sound/weapons/bizon_boltpull.wav'
-          rm -f 'cstrike/sound/weapons/ak12_draw.wav'
-          rm -f 'cstrike/sound/weapons/ak12_clipout.wav'
-          rm -f 'cstrike/sound/weapons/ak12_clipin.wav'
-          rm -f 'cstrike/sound/weapons/ak12_boltpull.wav'
-          rm -f /tmp/eslt-mw2.b64 /tmp/eslt-mw2.zip
-          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/mw2.b64.part-aa-v2fvOcc0ysymaDo0FyS803G7ksxW8t.txt' >> /tmp/eslt-mw2.b64
-          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/mw2.b64.part-ab-VHPpx3H0OF7YDjP0RKhBP3tWmRDeAA.txt' >> /tmp/eslt-mw2.b64
-          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/mw2.b64.part-ac-HEFy0QaADhs5rHZZgsZrGwipFN3CYR.txt' >> /tmp/eslt-mw2.b64
-          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/mw2.b64.part-ad-fy9o2zzvW5evtRdmBlEZhzoCH3rPEX.txt' >> /tmp/eslt-mw2.b64
-          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/mw2.b64.part-ae-cbKDFgPF1HwKcZyEKkcpQsTSuyPTJp.txt' >> /tmp/eslt-mw2.b64
-          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/mw2.b64.part-af-VfUKsM6itHbkw9b0YeHKZhopGjJaGr.txt' >> /tmp/eslt-mw2.b64
-          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/mw2.b64.part-ag-lLFJNLXVoPRxZ2megSWv8tFSwiXMvq.txt' >> /tmp/eslt-mw2.b64
-          base64 -d /tmp/eslt-mw2.b64 > /tmp/eslt-mw2.zip
-          echo 'c668e28c8322a4b97888a829b8fc57abc44cc95fe2f520b5259ac420a7dcd22f  /tmp/eslt-mw2.zip' | sha256sum -c -
-          unzip -q -o /tmp/eslt-mw2.zip
+          rm -rf cstrike/models/CoDMod/skins
+          rm -f /tmp/eslt-gold.b64 /tmp/eslt-gold.zip
+          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/eslt-gold-gold.part-00-nduOv9HKkssHagmcwFvvjcZhnPTp3j.txt' >> /tmp/eslt-gold.b64
+          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/eslt-gold-gold.part-01-u3AH6G8ci9pSS84ae5COiNW8I6vNuw.txt' >> /tmp/eslt-gold.b64
+          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/eslt-gold-gold.part-02-XyhAJoMs5GURcj1c8PdELRGvO99IsQ.txt' >> /tmp/eslt-gold.b64
+          base64 -d /tmp/eslt-gold.b64 > /tmp/eslt-gold.zip
+          echo '388902443602ac09a8e239b3430f0a9587844fc89caaf9d9b098e11e2d5d733f  /tmp/eslt-gold.zip' | sha256sum -c -
+          unzip -q -o /tmp/eslt-gold.zip
+          test ! -d cstrike/models/CoDMod/skins
           test "$(find cstrike/models/eslt_mw2 -type f | wc -l)" = '29'
-          test ! -d cstrike/models/eslt_ghost
-          test "$(find cstrike -type f | wc -l)" = '287'
+          test "$(find cstrike/models/eslt_gold -type f | wc -l)" = '2'
+          test "$(find cstrike -type f | wc -l)" = '210'
       - name: Commit files
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A cstrike
-          git commit -m 'Replace Ghost with MW2 default weapons in FastDL' || exit 0
+          git commit -m 'FastDL: MW2 plus gold M4 and AK, remove official skins' || exit 0
           git push
