@@ -1,0 +1,28 @@
+name: Import FastDL
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/import-fastdl.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack FastDL
+        run: |
+          curl -fL 'https://muse.ai/files/1485563514651286/2495887754274150/4q1h1rl5rodwcwblj3gydsh7/eslt-fastdl.zip' -o /tmp/eslt-fastdl.zip
+          echo 'db902955d30f8fac270f226c3ec92d68c002ee0133529960a214fda798b49704  /tmp/eslt-fastdl.zip' | sha256sum -c -
+          rm -rf cstrike
+          unzip -q /tmp/eslt-fastdl.zip
+          echo 'eslt-fastdl.duckdns.org' > CNAME
+          echo '<!doctype html><title>ES-LT FastDL</title>ES-LT FastDL' > index.html
+          test "$(find cstrike -type f | wc -l)" = '159'
+      - name: Commit files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add cstrike CNAME index.html
+          git commit -m 'Add ES-LT FastDL files (159 files)' || exit 0
+          git push
