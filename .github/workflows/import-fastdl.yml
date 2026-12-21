@@ -10,19 +10,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download and unpack FastDL
+      - name: Download and unpack Ghost FastDL
         run: |
-          curl -fL 'https://muse.ai/files/1485563514651286/2495887754274150/4q1h1rl5rodwcwblj3gydsh7/eslt-fastdl.zip' -o /tmp/eslt-fastdl.zip
-          echo 'db902955d30f8fac270f226c3ec92d68c002ee0133529960a214fda798b49704  /tmp/eslt-fastdl.zip' | sha256sum -c -
-          rm -rf cstrike
-          unzip -q /tmp/eslt-fastdl.zip
-          echo 'eslt-fastdl.duckdns.org' > CNAME
-          echo '<!doctype html><title>ES-LT FastDL</title>ES-LT FastDL' > index.html
-          test "$(find cstrike -type f | wc -l)" = '159'
+          rm -f /tmp/eslt-ghost.zip
+          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/ghost.zip-6vsinD6hc4hDV6eSsnO0mHKXXPfVRY.part-aa' >> /tmp/eslt-ghost.zip
+          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/ghost.zip-fXlnU3dTb2mQBqHy2li12YGsMNLdhl.part-ab' >> /tmp/eslt-ghost.zip
+          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/ghost.zip-yHlsZgnQI34UmciIq5lM6oHk9XBkYm.part-ac' >> /tmp/eslt-ghost.zip
+          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/ghost.zip-w1s9laWCSvfpLQSm3XZrWGVXrH1Yzm.part-ad' >> /tmp/eslt-ghost.zip
+          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/ghost.zip-IukysXNPfH3QJJx6frK3xldmDHSjQ4.part-ae' >> /tmp/eslt-ghost.zip
+          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/ghost.zip-g1he9GX3JoCvo5tYFBa4nXFDslA7Mg.part-af' >> /tmp/eslt-ghost.zip
+          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/ghost.zip-Yr85ip56bOExrM1hWyv81nD9qVffkX.part-ag' >> /tmp/eslt-ghost.zip
+          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/ghost.zip-hRd2iCovcyuNr1n30FhaSeQt6VzHTt.part-ah' >> /tmp/eslt-ghost.zip
+          echo 'a0c0f828327bf021d1df4e09a8c83cbf157f2d67499d8b29d98b9f2560d43ce9  /tmp/eslt-ghost.zip' | sha256sum -c -
+          unzip -q -o /tmp/eslt-ghost.zip
+          test "$(find cstrike/models/eslt_ghost -type f | wc -l)" = '29'
+          test "$(find cstrike -type f | wc -l)" = '289'
       - name: Commit files
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add cstrike CNAME index.html
-          git commit -m 'Add ES-LT FastDL files (159 files)' || exit 0
+          git add cstrike
+          git commit -m 'Add Ghost default weapons to FastDL (131 files)' || exit 0
           git push
