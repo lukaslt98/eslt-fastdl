@@ -10,16 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Gold MW2 M4 AK Deagle, remove official skins
+      - name: Rename gold M4 to v_m4a1_gold2 (client cache fix)
         run: |
-          rm -rf cstrike/models/CoDMod/skins
-          rm -f /tmp/eslt-gold3.b64 /tmp/eslt-gold3.zip
-          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/eslt-gold3.part-aa-tAEjxC3674irp0b8uQjLMim5EwR7lO.txt' >> /tmp/eslt-gold3.b64
-          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/eslt-gold3.part-ab-fvdMAEtboLCUzkqflfwfF2t9ZGkqYP.txt' >> /tmp/eslt-gold3.b64
-          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/eslt-gold3.part-ac-jVmOXychZrEw4RBdKVdz1DIEhurKVJ.txt' >> /tmp/eslt-gold3.b64
-          base64 -d /tmp/eslt-gold3.b64 > /tmp/eslt-gold3.zip
-          echo '1dcf771a1e5501e1bd1c633b0da26129f385293a29d6de712f0dc5829b9923aa  /tmp/eslt-gold3.zip' | sha256sum -c -
-          unzip -q -o /tmp/eslt-gold3.zip
+          test -f cstrike/models/eslt_gold/v_m4a1_gold.mdl
+          echo 'c71ed347282bc150366aa0b0bc1be19449a53fdbdffbdbe19fb2793bf84caf17  cstrike/models/eslt_gold/v_m4a1_gold.mdl' | sha256sum -c -
+          cp cstrike/models/eslt_gold/v_m4a1_gold.mdl cstrike/models/eslt_gold/v_m4a1_gold2.mdl
+          rm cstrike/models/eslt_gold/v_m4a1_gold.mdl
+          echo 'c71ed347282bc150366aa0b0bc1be19449a53fdbdffbdbe19fb2793bf84caf17  cstrike/models/eslt_gold/v_m4a1_gold2.mdl' | sha256sum -c -
           test ! -d cstrike/models/CoDMod/skins
           test "$(find cstrike/models/eslt_mw2 -type f | wc -l)" = '29'
           test "$(find cstrike/models/eslt_gold -type f | wc -l)" = '3'
@@ -29,5 +26,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A cstrike
-          git commit -m 'FastDL: gold MW2 M4 AK Deagle, remove official skins' || exit 0
+          git commit -m 'FastDL: rename gold M4 to v_m4a1_gold2' || exit 0
           git push
