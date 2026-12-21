@@ -10,24 +10,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Remove official skins, add gold M4 and AK
+      - name: Gold MW2 M4 AK Deagle, remove official skins
         run: |
           rm -rf cstrike/models/CoDMod/skins
-          rm -f /tmp/eslt-gold.b64 /tmp/eslt-gold.zip
-          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/eslt-gold-gold.part-00-nduOv9HKkssHagmcwFvvjcZhnPTp3j.txt' >> /tmp/eslt-gold.b64
-          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/eslt-gold-gold.part-01-u3AH6G8ci9pSS84ae5COiNW8I6vNuw.txt' >> /tmp/eslt-gold.b64
-          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/eslt-gold-gold.part-02-XyhAJoMs5GURcj1c8PdELRGvO99IsQ.txt' >> /tmp/eslt-gold.b64
-          base64 -d /tmp/eslt-gold.b64 > /tmp/eslt-gold.zip
-          echo '388902443602ac09a8e239b3430f0a9587844fc89caaf9d9b098e11e2d5d733f  /tmp/eslt-gold.zip' | sha256sum -c -
-          unzip -q -o /tmp/eslt-gold.zip
+          rm -f /tmp/eslt-gold3.b64 /tmp/eslt-gold3.zip
+          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/eslt-gold3.part-aa-tAEjxC3674irp0b8uQjLMim5EwR7lO.txt' >> /tmp/eslt-gold3.b64
+          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/eslt-gold3.part-ab-fvdMAEtboLCUzkqflfwfF2t9ZGkqYP.txt' >> /tmp/eslt-gold3.b64
+          curl -fL 'https://ovs4aapry2cgaqnx.public.blob.vercel-storage.com/subidas/eslt-gold3.part-ac-jVmOXychZrEw4RBdKVdz1DIEhurKVJ.txt' >> /tmp/eslt-gold3.b64
+          base64 -d /tmp/eslt-gold3.b64 > /tmp/eslt-gold3.zip
+          echo '1dcf771a1e5501e1bd1c633b0da26129f385293a29d6de712f0dc5829b9923aa  /tmp/eslt-gold3.zip' | sha256sum -c -
+          unzip -q -o /tmp/eslt-gold3.zip
           test ! -d cstrike/models/CoDMod/skins
           test "$(find cstrike/models/eslt_mw2 -type f | wc -l)" = '29'
-          test "$(find cstrike/models/eslt_gold -type f | wc -l)" = '2'
-          test "$(find cstrike -type f | wc -l)" = '210'
+          test "$(find cstrike/models/eslt_gold -type f | wc -l)" = '3'
+          test "$(find cstrike -type f | wc -l)" = '211'
       - name: Commit files
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A cstrike
-          git commit -m 'FastDL: MW2 plus gold M4 and AK, remove official skins' || exit 0
+          git commit -m 'FastDL: gold MW2 M4 AK Deagle, remove official skins' || exit 0
           git push
