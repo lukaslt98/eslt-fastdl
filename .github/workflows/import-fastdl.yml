@@ -10,15 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Rename gold M4 to v_m4a1_gold2 (client cache fix)
+      - name: Rename gold models fresh names (client cache fix)
         run: |
-          test -f cstrike/models/eslt_gold/v_m4a1_gold.mdl
-          echo 'c71ed347282bc150366aa0b0bc1be19449a53fdbdffbdbe19fb2793bf84caf17  cstrike/models/eslt_gold/v_m4a1_gold.mdl' | sha256sum -c -
-          cp cstrike/models/eslt_gold/v_m4a1_gold.mdl cstrike/models/eslt_gold/v_m4a1_gold2.mdl
-          rm cstrike/models/eslt_gold/v_m4a1_gold.mdl
-          echo 'c71ed347282bc150366aa0b0bc1be19449a53fdbdffbdbe19fb2793bf84caf17  cstrike/models/eslt_gold/v_m4a1_gold2.mdl' | sha256sum -c -
-          test ! -d cstrike/models/CoDMod/skins
-          test "$(find cstrike/models/eslt_mw2 -type f | wc -l)" = '29'
+          cp cstrike/models/eslt_gold/v_m4a1_gold2.mdl cstrike/models/eslt_gold/v_m4a1_gold3.mdl
+          cp cstrike/models/eslt_gold/v_deagle_gold.mdl cstrike/models/eslt_gold/v_deagle_gold2.mdl
+          cp cstrike/models/eslt_gold/v_ak47_gold.mdl cstrike/models/eslt_gold/v_ak47_gold2.mdl
+          rm cstrike/models/eslt_gold/v_m4a1_gold2.mdl cstrike/models/eslt_gold/v_deagle_gold.mdl cstrike/models/eslt_gold/v_ak47_gold.mdl
+          echo 'c71ed347282bc150366aa0b0bc1be19449a53fdbdffbdbe19fb2793bf84caf17  cstrike/models/eslt_gold/v_m4a1_gold3.mdl' | sha256sum -c -
+          echo '14685d31d07738f8f15bb4c796f79b755c940617d66edb1f7c1fb42aac497ad6  cstrike/models/eslt_gold/v_deagle_gold2.mdl' | sha256sum -c -
+          echo 'ad82a313ac2da52b535e1c1138f2ea4ed4908ef85f31d4954736a51d3c7e2f43  cstrike/models/eslt_gold/v_ak47_gold2.mdl' | sha256sum -c -
           test "$(find cstrike/models/eslt_gold -type f | wc -l)" = '3'
           test "$(find cstrike -type f | wc -l)" = '211'
       - name: Commit files
@@ -26,5 +26,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A cstrike
-          git commit -m 'FastDL: rename gold M4 to v_m4a1_gold2' || exit 0
+          git commit -m 'FastDL: fresh gold model names' || exit 0
           git push
