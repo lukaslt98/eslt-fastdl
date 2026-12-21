@@ -1,0 +1,4 @@
+de_dust2_2x2 - Bomb
+
+Dust2 reducido, pensado para pocos jugadores.
+Un solo sitio de bomba.
